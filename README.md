@@ -48,10 +48,10 @@
 
 | 版本 | 核心實作特徵 | 狀態與用途 |
 | :--- | :--- | :--- |
-| **v1（外掛初版）** | `blink_init` 寫入 `0xAA`、`blink_exit` 寫入 `0x00`，無 `/dev` 節點 | 確認外部路徑 `insmod /mnt/blink.ko` 與 `rmmod blink` 運作正常 |
-| **v2（字元裝置版）** | 以 `misc_register` 建立 `/dev/myip_led`（權限 `0666`），實作 `myip_read` / `myip_write` | 已上板實測通過，`lsmod` 與 `/dev/myip_led` 皆正常顯示 |
-| **v3（DT-free 輪詢版）** | 因既有 `image.ub` 裝置樹未含 PL 中斷節點，`myip_read` 改以 `msleep(20)` 輪詢 `0x04` 偵測開關變化並清除 `0x08` | 免重編 `image.ub` 的相容方案 |
-| **v4（中斷驅動版）** | 新增 `map_hw_spi_irq(61)` 透過 `arm,cortex-a9-gic` + `irq_create_of_mapping` 註冊 `request_irq(..., IRQF_TRIGGER_RISING, ...)`，在 ISR 切換方向並清中斷 | 對應裸機 `main.c` 中斷邏輯的 Linux 核心版（需搭配已移除開關直控方向的新版硬體位元流） |
+| **v1（外掛初版）  ** | `blink_init` 寫入 `0xAA`、`blink_exit` 寫入 `0x00`，無 `/dev` 節點 | 確認外部路徑 `insmod /mnt/blink.ko` 與 `rmmod blink` 運作正常 |
+| **v2（字元裝置版）  ** | 以 `misc_register` 建立 `/dev/myip_led`（權限 `0666`），實作 `myip_read` / `myip_write` | 已上板實測通過，`lsmod` 與 `/dev/myip_led` 皆正常顯示 |
+| **v3（DT-free 輪詢版）  ** | 因既有 `image.ub` 裝置樹未含 PL 中斷節點，`myip_read` 改以 `msleep(20)` 輪詢 `0x04` 偵測開關變化並清除 `0x08` | 免重編 `image.ub` 的相容方案 |
+| **v4（中斷驅動版）  ** | 新增 `map_hw_spi_irq(61)` 透過 `arm,cortex-a9-gic` + `irq_create_of_mapping` 註冊 `request_irq(..., IRQF_TRIGGER_RISING, ...)`，在 ISR 切換方向並清中斷 | 對應裸機 `main.c` 中斷邏輯的 Linux 核心版（需搭配已移除開關直控方向的新版硬體位元流） |
 
 #### 參考實作：`blink.c`（v3：DT-free 字元裝置輪詢版）
 
