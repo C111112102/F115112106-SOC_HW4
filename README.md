@@ -317,6 +317,12 @@ umount /mnt
 
 ---
 
+### 3.5 驗收結果確認
+
+## 影片連結
+[HW4_1](https://youtu.be/q3PKv7Po7UM)
+[HW4_2](https://youtu.be/7pHglO0TagA)
+
 ## 4. 作業四檔案存放位置速查表 (File Locations)
 
 | 檔案名稱 | Docker 容器 `plnx_dev` 內 | 外層 Ubuntu / Windows 檔案總管 | 開發板 Linux（掛載後） |
