@@ -20,7 +20,7 @@
   open() / read() / write()        └── blink.ko 核心驅動模組      ───────>   myip_0 自訂 IP (0x43C00000)
                                         ├── ioremap(0x43C00000, 0x1000)       ├── +0x00: slv_reg0 (LED / 方向)
                                         ├── myip_read() / myip_write()        ├── +0x04: slv_reg1 (SW 唯讀)
-                                        └── (中斷版) request_irq(SPI #61)     ├── +0x08: slv_reg2 (清除中斷)
+                                        └── (中斷版) request_irq(SPI #61)      ├── +0x08: slv_reg2 (清除中斷)
                                                                               └── +0x0C: slv_reg3 (中斷狀態)
 ```
 
